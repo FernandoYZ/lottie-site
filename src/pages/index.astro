@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../site';
+import { site, apkUrl, releaseUrl } from '../site';
 ---
 
 <Base title={site.name} description={site.tagline}>
@@ -17,7 +17,21 @@ import { site } from '../site';
   </div>
 
   <p>
-    Lottie está en pruebas. Lee cómo cuidamos tus datos en la
-    <a href="/privacidad">política de privacidad</a>.
+    <a class="button" href={apkUrl}>Descargar para Android</a>
+  </p>
+  <p class="muted">
+    Versión {site.appVersion} de prueba · Android 8.0 o superior ·
+    <a href={releaseUrl}>notas de la versión</a>
+  </p>
+
+  <h2>Cómo instalarla</h2>
+  <ol>
+    <li>Descarga el archivo desde tu teléfono.</li>
+    <li>Ábrelo y, si Android lo pide, permite instalar apps de esta fuente.</li>
+    <li>Las próximas versiones se instalan encima y conservan tus datos.</li>
+  </ol>
+
+  <p>
+    Lee cómo cuidamos tus datos en la <a href="/privacidad">política de privacidad</a>.
   </p>
 </Base>

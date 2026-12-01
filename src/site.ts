@@ -6,4 +6,9 @@ export const site = {
   contactEmail: '',
   policyUpdated: '1 de diciembre de 2026',
   appVersion: '0.1.0',
+  repo: 'https://github.com/FernandoYZ/lottie-app',
 };
+
+/** Direct link to the APK of `appVersion`; bump `appVersion` after each GitHub release. */
+export const apkUrl = `${site.repo}/releases/download/v${site.appVersion}/lottie.apk`;
+export const releaseUrl = `${site.repo}/releases/tag/v${site.appVersion}`;
