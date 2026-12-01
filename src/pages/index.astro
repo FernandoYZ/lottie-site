@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title={site.name} description={site.tagline}>
+  <h1>{site.name}</h1>
+  <p class="muted">{site.tagline}</p>
+
+  <div class="card">
+    <ul>
+      <li>Marca tus menstruaciones y ve la próxima fecha estimada.</li>
+      <li>Registra cómo te sientes: ánimo, energía, síntomas y notas.</li>
+      <li>Recordatorios a la hora que elijas.</li>
+      <li>Tus datos se quedan en tu teléfono: sin cuentas, anuncios ni analíticas.</li>
+    </ul>
+  </div>
+
+  <p>
+    Lottie está en pruebas. Lee cómo cuidamos tus datos en la
+    <a href="/privacidad">política de privacidad</a>.
+  </p>
+</Base>

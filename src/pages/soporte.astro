@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="Soporte" description="Ayuda y contacto para Lottie.">
+  <h1>Soporte</h1>
+
+  <h2>Contacto</h2>
+  <p>
+    {
+      site.contactEmail ? (
+        <>Escríbenos a <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</>
+      ) : (
+        <>El correo de contacto se publicará pronto.</>
+      )
+    }
+  </p>
+  <p class="muted">Nunca te pediremos tus datos de salud ni tu contraseña de copia.</p>
+
+  <h2>Preguntas frecuentes</h2>
+
+  <h3>¿Cómo paso mis datos a otro teléfono?</h3>
+  <p>
+    En el teléfono viejo, ve a <em>Ajustes → Exportar copia</em> y elige una contraseña. Lleva el
+    archivo al teléfono nuevo y usa <em>Ajustes → Importar copia</em> con la misma contraseña.
+  </p>
+
+  <h3>Olvidé la contraseña de mi copia</h3>
+  <p>
+    No se puede recuperar: Lottie no la guarda. Exporta una copia nueva desde el teléfono donde
+    están tus datos.
+  </p>
+
+  <h3>Mis recordatorios llegan tarde</h3>
+  <p>
+    En <em>Ajustes → Recordatorios</em>, toca <em>Permitir</em> si aparece el aviso, y activa
+    <em>Alarmas y recordatorios</em> para Lottie.
+  </p>
+</Base>

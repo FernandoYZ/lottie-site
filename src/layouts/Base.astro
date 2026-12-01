@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/privacidad', label: 'Privacidad' },
+  { href: '/soporte', label: 'Soporte' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title === site.name ? site.name : `${title} · ${site.name}`}</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">{site.name}</a>
+      <nav aria-label="Principal">
+        {
+          links.map((link) => (
+            <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>{site.name} es una app personal y gratuita. Versión {site.appVersion}.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base
+  title="Política de privacidad"
+  description="Cómo trata Lottie tus datos: todo se guarda solo en tu teléfono."
+>
+  <h1>Política de privacidad</h1>
+  <p class="muted">Última actualización: {site.policyUpdated}.</p>
+
+  <div class="card">
+    <p>
+      <strong>En resumen:</strong> todo lo que registras en Lottie se guarda solo en tu teléfono.
+      Lottie no tiene cuentas, anuncios ni analíticas, y no envía tus datos a ningún servidor.
+    </p>
+  </div>
+
+  <h2>Qué datos guarda Lottie</h2>
+  <p>Solo los que tú registras en la app:</p>
+  <ul>
+    <li>Las fechas de tus menstruaciones.</li>
+    <li>Tus registros diarios: flujo, síntomas, ánimo, energía, peso, temperatura, agua y notas.</li>
+    <li>Tus ajustes y recordatorios.</li>
+  </ul>
+  <p>Son datos de salud, y por eso se quedan en tu teléfono.</p>
+
+  <h2>Dónde se guardan</h2>
+  <p>
+    En el almacenamiento interno de tu teléfono, dentro de la app. Lottie no los sube a internet
+    ni los incluye en la copia de seguridad automática de Android, tampoco al pasar los datos a otro
+    teléfono.
+  </p>
+
+  <h2>Con quién se comparten</h2>
+  <p>
+    Con nadie. Lottie no usa servicios de terceros para analíticas, publicidad ni registro de errores.
+  </p>
+
+  <h2>Copia de seguridad</h2>
+  <p>
+    Si usas <em>Exportar copia</em>, Lottie crea un archivo cifrado con la contraseña que tú eliges y
+    lo guarda donde tú indiques. Lottie no guarda esa contraseña: sin ella, la copia no se puede abrir.
+    Tú decides dónde está ese archivo y quién lo tiene.
+  </p>
+
+  <h2>Permisos</h2>
+  <ul>
+    <li><strong>Notificaciones:</strong> para mostrar tus recordatorios.</li>
+    <li><strong>Alarmas exactas:</strong> para que los recordatorios lleguen a su hora.</li>
+    <li><strong>Inicio del teléfono:</strong> para reprogramar los recordatorios tras reiniciar.</li>
+    <li><strong>Huella o bloqueo del teléfono:</strong> solo si activas <em>Bloquear Lottie</em>; la huella la comprueba Android y Lottie nunca la ve.</li>
+  </ul>
+
+  <h2>Cómo borrar tus datos</h2>
+  <p>
+    En la app, ve a <em>Ajustes → Borrar todos los datos</em>. También se borran al desinstalar Lottie.
+    Como no hay copias en ningún servidor, no queda nada guardado fuera de tu teléfono, salvo las copias
+    que tú hayas exportado.
+  </p>
+
+  <h2>Menores de edad</h2>
+  <p>
+    Lottie no recopila datos de nadie, tampoco de menores, porque nada sale del teléfono.
+  </p>
+
+  <h2>Cambios en esta política</h2>
+  <p>
+    Si esta política cambia, se actualizará esta página y la fecha de arriba. Si algún día Lottie
+    necesitara enviar datos fuera de tu teléfono, lo pediría antes de hacerlo.
+  </p>
+
+  <h2>Contacto</h2>
+  <p>
+    {
+      site.contactEmail ? (
+        <>Escríbenos a <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</>
+      ) : (
+        <>Visita la página de <a href="/soporte">soporte</a>.</>
+      )
+    }
+  </p>
+</Base>
