@@ -21,6 +21,6 @@ export const releaseUrl = `${site.repo}/releases/tag/v${site.appVersion}`;
 /** Pages listed in the navigation and the sitemap. */
 export const pages = [
   { href: '/', label: 'Inicio' },
-  { href: '/privacidad', label: 'Privacidad' },
-  { href: '/soporte', label: 'Soporte' },
+  { href: '/privacidad/', label: 'Privacidad' },
+  { href: '/soporte/', label: 'Soporte' },
 ];
