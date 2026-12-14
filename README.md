@@ -1,28 +1,64 @@
-# lottie-site
+<p align="center">
+  <img src="public/favicon.svg" alt="Lottie" width="88">
+</p>
 
-Website for the Lottie app: landing, privacy policy (`/privacidad`) and support (`/soporte`). Built with Astro, deployed to GitHub Pages at `https://lottie.fernandoyovera.com`.
+<h1 align="center">lottie-site</h1>
 
-## Develop
+<p align="center">
+  Website for <a href="https://github.com/FernandoYZ/lottie-app">Lottie</a>, a private period tracker for Android.<br>
+  <a href="https://lottie.fernandoyovera.com"><b>lottie.fernandoyovera.com</b></a>
+</p>
+
+<p align="center">
+  <img src="public/og.png" alt="Lottie website preview" width="720">
+</p>
+
+## Quick start
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:4321
-pnpm build    # output in dist/
+pnpm build    # static output in dist/
 ```
 
-Shared facts (contact email, policy date, app version) live in `src/site.ts`.
+Every push to `main` builds and deploys to GitHub Pages through `.github/workflows/deploy.yml`.
 
-## Publish
+## After each Lottie release
 
-1. Push this folder to a GitHub repository (branch `main`).
-2. In the repository: **Settings → Pages → Source: GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds and deploys on every push.
-3. At your DNS provider, add a `CNAME` record: `lottie` → `<github-user>.github.io`.
-4. Back in **Settings → Pages**, set the custom domain to `lottie.fernandoyovera.com` (already in `public/CNAME`) and enable **Enforce HTTPS** once the certificate is issued.
+Bump `appVersion` and `releaseDate` in [`src/site.ts`](src/site.ts). The download links, the structured data and the sitemap follow it.
 
-## Updating
+## Pages
 
-- After each Lottie release, bump `appVersion` and `releaseDate` in `src/site.ts`: the download links, the structured data and the sitemap follow it.
-- Look and type come from the app: the palette in `src/styles/global.css` mirrors `ui/theme/Color.kt`, and `public/fonts` holds the app's Fraunces and Nunito.
-- `public/og.png` (1200×630) is the image shown when the site is shared; `public/inicio.webp` is the Home screen in the hero.
-- SEO: each page sets its title and description through `Base.astro`, which adds the canonical URL, Open Graph and Twitter tags; the home page adds MobileApplication and FAQPage JSON-LD. `/robots.txt` and `/sitemap.xml` are generated from `src/site.ts`.
-- Keep the privacy policy in sync with what the app does (`Acerca de` in the app shows the same summary).
+| Route | File | Content |
+|-------|------|---------|
+| `/` | `src/pages/index.astro` | Landing: hero, cycle phases, features, FAQ |
+| `/privacidad/` | `src/pages/privacidad.astro` | Privacy policy |
+| `/soporte/` | `src/pages/soporte.astro` | Support |
+| `/robots.txt`, `/sitemap.xml` | `src/pages/*.ts` | Generated from `src/site.ts` |
+
+## Where things live
+
+| What | Where |
+|------|-------|
+| Shared facts (version, contact email, policy date, repo) | `src/site.ts` |
+| Layout, meta tags, canonical URL, Open Graph | `src/layouts/Base.astro` |
+| Palette and type (mirrors the app's `ui/theme/Color.kt`) | `src/styles/global.css` |
+| Fonts: Fraunces (display) and Nunito (text), self-hosted | `public/fonts/` |
+| Brand symbol and app icons | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
+| Share image (1200×630) | `public/og.png` |
+| Hero screenshot (Home screen) | `public/inicio.webp` |
+
+## SEO
+
+- Each page sets its title and description through `Base.astro`, which adds the canonical URL plus Open Graph and Twitter tags.
+- The home page adds `MobileApplication` and `FAQPage` JSON-LD.
+- URLs end with a slash (`trailingSlash: 'always'`): GitHub Pages redirects `/x` to `/x/`, so canonical URLs and the sitemap must match.
+
+## Hosting
+
+Custom domain `lottie.fernandoyovera.com` (see `public/CNAME`), served by GitHub Pages with **Source: GitHub Actions** and HTTPS enforced. DNS: a `CNAME` record `lottie` → `<github-user>.github.io`.
+
+## Keep in sync
+
+- The privacy policy must match what the app does; the app's **Acerca de** screen shows the same summary.
+- `contactEmail` in `src/site.ts` is still empty: set it before publishing a support mailbox.
