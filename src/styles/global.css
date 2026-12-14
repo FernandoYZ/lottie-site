@@ -1,126 +1,320 @@
-/* Placeholder look until the design stage: one pink accent, readable text, light and dark. */
+/*
+ * Lottie's own palette and type (app/src/main/java/.../ui/theme): warm neutrals, rose for actions,
+ * and one soft colour per cycle phase. Fraunces for headings, Nunito for text, as in the app.
+ */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
 :root {
-  --bg: #fffafb;
+  --bg: #f6f1ee;
   --surface: #ffffff;
-  --text: #2a1f24;
-  --muted: #6b5a62;
-  --accent: #c2185b;
-  --border: #f0dde5;
-  color-scheme: light dark;
+  --surface-low: #fbf8f6;
+  --container: #f4efec;
+  --line: #e5ddd8;
+  --ink: #2b2326;
+  --muted: #6b5f63;
+  --rose: #d63a62;
+  --rose-pastel: #fbe4eb;
+  --on-rose-pastel: #6e1f3e;
+  --sage: #557a69;
+  --plum: #7e5a8c;
+  --dusty: #a6627a;
+  /* The cycle ring: the soft tone of each phase. */
+  --ring-menstrual: #edb9ca;
+  --ring-follicular: #f2d3dc;
+  --ring-fertile: #c6dcd0;
+  --ring-luteal: #dccbe2;
+
+  --display: 'Fraunces', Georgia, serif;
+  --text: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-group: 1.5rem;
+  --page: 70rem;
+  --measure: 36rem;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17121a;
-    --surface: #211a24;
-    --text: #f3e9ee;
-    --muted: #c2b3ba;
-    --accent: #f48fb1;
-    --border: #3a2f3d;
-  }
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  font-family: var(--text);
   font-size: 1.0625rem;
   line-height: 1.6;
+  font-weight: 450;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 a {
-  color: var(--accent);
+  color: var(--rose);
+  text-underline-offset: 0.18em;
 }
 
-header,
-main,
-footer {
-  max-width: 44rem;
+a:hover {
+  color: var(--on-rose-pastel);
+}
+
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 560;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 2rem + 3.2vw, 4.25rem);
+  font-weight: 520;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Header and footer */
+
+.site-header {
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 0 1rem;
-}
-
-header {
+  padding: 1.25rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
   flex-wrap: wrap;
 }
 
-header .brand {
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--text);
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
   text-decoration: none;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
-nav {
+.site-header nav {
   display: flex;
-  gap: 1rem;
+  gap: 0.25rem;
+  background: var(--surface);
+  padding: 0.25rem;
+  border-radius: 999px;
 }
 
-nav a {
+.site-header nav a {
+  color: var(--muted);
   text-decoration: none;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
 }
 
-nav a[aria-current='page'] {
-  text-decoration: underline;
+.site-header nav a:hover {
+  color: var(--ink);
 }
 
-main {
-  padding-bottom: 3rem;
+.site-header nav a[aria-current='page'] {
+  background: var(--rose-pastel);
+  color: var(--on-rose-pastel);
 }
 
-h1 {
-  font-size: 2rem;
-  line-height: 1.2;
-  margin: 1.5rem 0 0.5rem;
+.site-footer {
+  background: var(--surface);
+  margin-top: 5rem;
 }
 
-h2 {
-  font-size: 1.25rem;
-  margin: 2rem 0 0.5rem;
+.footer-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: grid;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.footer-inner p {
+  max-width: var(--measure);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.footer-inner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-inner nav a {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* Shared pieces */
+
+.section {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 0;
+}
+
+.lead {
+  font-size: 1.1875rem;
+  color: var(--muted);
+  max-width: var(--measure);
 }
 
 .muted {
   color: var(--muted);
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  padding: 1rem 1.25rem;
-  margin: 1rem 0;
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #ffffff;
+  font-weight: 750;
+  font-size: 1.0625rem;
+  text-decoration: none;
 }
 
-ul,
-ol {
+.button:hover {
+  color: #ffffff;
+  background: #c02f55;
+}
+
+/* A grouped list, as in the app's settings: one white block, rows split by hairlines. */
+.group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border-radius: var(--radius-group);
+  overflow: hidden;
+}
+
+.group > li {
+  padding: 1.1rem 1.25rem;
+}
+
+.group > li + li {
+  border-top: 1px solid var(--container);
+}
+
+/* Text pages: privacy and support */
+
+.prose {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 0;
+}
+
+.prose h1 {
+  font-size: clamp(2.25rem, 1.9rem + 2vw, 3.25rem);
+  margin-bottom: 0.75rem;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin: 2.75rem 0 0.75rem;
+}
+
+.prose h3 {
+  margin: 1.75rem 0 0.4rem;
+}
+
+.prose p + p,
+.prose ul,
+.prose ol {
+  margin-top: 0.75rem;
+}
+
+.prose ul,
+.prose ol {
   padding-left: 1.25rem;
 }
 
-.button {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--bg);
-  font-weight: 600;
-  text-decoration: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 999px;
+.prose li + li {
+  margin-top: 0.35rem;
 }
 
-footer {
-  border-top: 1px solid var(--border);
-  padding-top: 1rem;
-  padding-bottom: 2rem;
-  font-size: 0.9375rem;
-  color: var(--muted);
+.summary {
+  background: var(--rose-pastel);
+  color: var(--on-rose-pastel);
+  border-radius: var(--radius-group);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
 }

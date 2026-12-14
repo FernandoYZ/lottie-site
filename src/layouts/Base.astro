@@ -1,19 +1,20 @@
 ---
 import '../styles/global.css';
-import { site } from '../site';
+import { site, pages } from '../site';
 
 interface Props {
   title: string;
   description: string;
+  /** Structured data for this page (schema.org JSON-LD). */
+  jsonLd?: object | object[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, jsonLd } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const links = [
-  { href: '/', label: 'Inicio' },
-  { href: '/privacidad', label: 'Privacidad' },
-  { href: '/soporte', label: 'Soporte' },
-];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// A title that already starts with the name (the home page) is used as it is.
+const fullTitle = title.startsWith(site.name) ? title : `${title} | ${site.name}`;
+const image = new URL('/og.png', Astro.site).href;
 ---
 
 <!doctype html>
@@ -21,16 +22,48 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <title>{title === site.name ? site.name : `${title} · ${site.name}`}</title>
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={site.author} />
+    <meta name="theme-color" content="#F6F1EE" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lottie, registro del ciclo menstrual que guarda todo en tu teléfono" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="preload" href="/fonts/fraunces.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/nunito.ttf" as="font" type="font/ttf" crossorigin />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <header>
-      <a class="brand" href="/">{site.name}</a>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Lottie, inicio">
+        <img src="/favicon.svg" alt="" width="36" height="36" />
+        <span>{site.name}</span>
+      </a>
       <nav aria-label="Principal">
         {
-          links.map((link) => (
+          pages.map((link) => (
             <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
               {link.label}
             </a>
@@ -38,11 +71,24 @@ const links = [
         }
       </nav>
     </header>
-    <main>
+    <main id="contenido">
       <slot />
     </main>
-    <footer>
-      <p>{site.name} es una app personal y gratuita. Versión {site.appVersion}.</p>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-brand">
+          <img src="/favicon.svg" alt="" width="24" height="24" />
+          {site.name} {site.appVersion}
+        </p>
+        <p>
+          Una app personal y gratuita de {site.author}. Las fechas y la probabilidad de embarazo son
+          estimaciones: Lottie no es un método anticonceptivo ni reemplaza la consulta médica.
+        </p>
+        <nav aria-label="Pie de página">
+          {pages.map((link) => <a href={link.href}>{link.label}</a>)}
+          <a href={site.repo}>Código en GitHub</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>

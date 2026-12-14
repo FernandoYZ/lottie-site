@@ -1,43 +1,576 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, apkUrl, releaseUrl } from '../site';
+
+// One 28-day cycle as Lottie shows it: the phases, their days and the app's own descriptions.
+const phases = [
+  { key: 'menstrual', name: 'Menstruación', from: 1, to: 5, text: 'Registra el flujo y cómo te sientes.' },
+  { key: 'follicular', name: 'Fase folicular', from: 6, to: 11, text: 'Después de la menstruación; la energía suele subir.' },
+  { key: 'fertile', name: 'Ventana fértil', from: 12, to: 17, text: 'Estimación orientativa; no es un método anticonceptivo.' },
+  { key: 'luteal', name: 'Fase lútea', from: 18, to: 28, text: 'Antes de la próxima menstruación; pueden aparecer síntomas premenstruales.' },
+];
+const cycleDays = 28;
+const days = Array.from({ length: cycleDays }, (_, i) => {
+  const day = i + 1;
+  return { day, phase: phases.find((p) => day >= p.from && day <= p.to)!.key };
+});
+
+// The hero ring: one arc per phase, sized by its days, with a small gap between arcs.
+const radius = 200;
+const circumference = 2 * Math.PI * radius;
+const gap = 14;
+let start = 0;
+const arcs = phases.map((p, index) => {
+  const length = ((p.to - p.from + 1) / cycleDays) * circumference - gap;
+  const arc = { key: p.key, length, offset: start, index };
+  start += length + gap;
+  return arc;
+});
+
+const features = [
+  { title: 'Calendario', text: 'Marca tus menstruaciones tocando los días y ve las próximas fechas estimadas.' },
+  { title: 'Registro del día', text: 'Flujo, ánimo, energía, síntomas, peso, temperatura, agua y notas.' },
+  { title: 'Tu fase de hoy', text: 'Un anillo con la fase del ciclo, los días que faltan para la ovulación y la probabilidad de embarazo.' },
+  { title: 'Historial', text: 'La duración media de tu ciclo y de tu menstruación, cuánto varían y tus últimos 12 ciclos en un gráfico.' },
+  { title: 'Anticonceptivo', text: 'Un recordatorio para tu método: pastilla, parche, anillo, inyección, implante o DIU.' },
+  { title: 'Recordatorios', text: 'Avisos antes de la menstruación, cuando empieza y cuando termina, a la hora que elijas.' },
+  { title: 'Bloqueo y copia cifrada', text: 'Protege Lottie con tu huella y guarda una copia de tus datos con contraseña.' },
+];
+
+const faq = [
+  { q: '¿Lottie es gratis?', a: 'Sí. Es gratis, sin anuncios ni compras dentro de la app.' },
+  { q: '¿Necesito crear una cuenta?', a: 'No. Abres la app, marcas tu última menstruación y listo.' },
+  {
+    q: '¿Lottie usa internet?',
+    a: 'No. La app no tiene permiso de internet, así que Android no le deja enviar nada fuera de tu teléfono.',
+  },
+  {
+    q: '¿Sirve como método anticonceptivo?',
+    a: 'No. La ventana fértil y la probabilidad de embarazo son estimaciones a partir de tus ciclos y no reemplazan un método anticonceptivo ni la consulta médica.',
+  },
+  {
+    q: '¿Dónde se descarga?',
+    a: `Desde esta página, como archivo APK para Android ${site.minAndroid} o superior. Cada versión se publica en GitHub con su huella SHA-256, y las nuevas se instalan encima sin perder tus datos.`,
+  },
+  { q: '¿Hay versión para iPhone?', a: 'Por ahora no: Lottie es solo para Android.' },
+  {
+    q: '¿Cómo paso mis datos a otro teléfono?',
+    a: 'En Ajustes, usa «Exportar copia» con una contraseña y luego «Importar copia» en el teléfono nuevo.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: site.name,
+    description: site.description,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: `Android ${site.minAndroid} o superior`,
+    softwareVersion: site.appVersion,
+    datePublished: site.releaseDate,
+    inLanguage: 'es',
+    downloadUrl: apkUrl,
+    installUrl: apkUrl,
+    url: Astro.site?.href,
+    image: new URL('/icon-512.png', Astro.site).href,
+    screenshot: new URL('/inicio.webp', Astro.site).href,
+    author: { '@type': 'Person', name: site.author },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
-<Base title={site.name} description={site.tagline}>
-  <h1>{site.name}</h1>
-  <p class="muted">{site.tagline}</p>
+<Base title="Lottie: registro del ciclo menstrual privado para Android" description={site.description} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Tu ciclo menstrual, guardado solo en tu teléfono.</h1>
+      <p class="lead">
+        Lottie marca tus menstruaciones, estima la próxima y te dice en qué fase estás. Sin cuentas,
+        sin anuncios y sin internet.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href={apkUrl}>Descargar para Android</a>
+        <p class="muted">
+          Gratis. Versión {site.appVersion} de prueba para Android {site.minAndroid} o superior.{' '}
+          <a href={releaseUrl}>Novedades de la {site.appVersion}</a>
+        </p>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="ring" viewBox="0 0 460 460" aria-hidden="true">
+        {
+          arcs.map((arc) => (
+            <circle
+              class={`arc arc-${arc.key}`}
+              cx="230"
+              cy="230"
+              r={radius}
+              style={`--len:${arc.length.toFixed(1)};--i:${arc.index};stroke-dasharray:${arc.length.toFixed(1)} ${circumference.toFixed(1)};stroke-dashoffset:${(-arc.offset).toFixed(1)}`}
+            />
+          ))
+        }
+      </svg>
+      <img
+        class="screen"
+        src="/inicio.webp"
+        width="600"
+        height="1243"
+        alt="Pantalla de inicio de Lottie: la semana actual, el anillo del ciclo con 4 días para la ovulación y los botones Menstruación, Registrar día y Sexo"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
 
-  <div class="card">
-    <ul>
-      <li>Marca tus menstruaciones y ve la próxima fecha estimada.</li>
-      <li>Registra cómo te sientes: ánimo, energía, síntomas y notas.</li>
-      <li>Ve qué días tienes más probabilidad de quedar embarazada.</li>
-      <li>Recordatorios a la hora que elijas.</li>
-      <li>Tus datos se quedan en tu teléfono: sin cuentas, anuncios ni analíticas.</li>
+  <section class="section features" aria-labelledby="que-hace">
+    <div class="section-intro">
+      <h2 id="que-hace">Todo lo que registras, en un solo lugar</h2>
+      <p class="lead">
+        Lottie aprende de tus ciclos para estimar las próximas fechas. Cuanto más registras, más se
+        ajusta a ti.
+      </p>
+    </div>
+    <ul class="group feature-list">
+      {
+        features.map((f) => (
+          <li>
+            <h3>{f.title}</h3>
+            <p class="muted">{f.text}</p>
+          </li>
+        ))
+      }
     </ul>
-  </div>
+  </section>
 
-  <p class="muted">
-    Las fechas y la probabilidad de embarazo son estimaciones a partir de tus ciclos.
-    <strong>Lottie no es un método anticonceptivo</strong> ni reemplaza la consulta médica.
-  </p>
+  <section class="section cycle" aria-labelledby="fases">
+    <div class="section-intro">
+      <h2 id="fases">Las cuatro fases de tu ciclo, cada una con su color</h2>
+      <p class="lead">
+        Así se ve un ciclo de 28 días en Lottie. Con tus propios registros, las fases se mueven a tu
+        ritmo.
+      </p>
+    </div>
+    <ol class="strip" aria-hidden="true">
+      {days.map((d) => <li class={`day day-${d.phase}`}>{d.day}</li>)}
+    </ol>
+    <dl class="phases">
+      {
+        phases.map((p) => (
+          <div class={`phase phase-${p.key}`}>
+            <dt>
+              <span class={`dot dot-${p.key}`} aria-hidden="true" />
+              {p.name}
+            </dt>
+            <dd class="phase-days">
+              Días {p.from} a {p.to}
+            </dd>
+            <dd class="muted">{p.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
 
-  <p>
-    <a class="button" href={apkUrl}>Descargar para Android</a>
-  </p>
-  <p class="muted">
-    Versión {site.appVersion} de prueba · Android 8.0 o superior ·
-    <a href={releaseUrl}>notas de la versión</a>
-  </p>
+  <section class="section privacy" aria-labelledby="privacidad">
+    <h2 id="privacidad">Lottie no tiene permiso para usar internet.</h2>
+    <div class="privacy-body">
+      <p class="lead">
+        No es una promesa: es cómo está hecha la app. Android no le deja enviar nada fuera de tu
+        teléfono, así que tus datos de salud no viajan a ningún servidor.
+      </p>
+      <ul class="group">
+        <li><strong>Sin cuenta.</strong> <span class="muted">Ni correo, ni contraseña, ni registro.</span></li>
+        <li><strong>Sin anuncios ni analíticas.</strong> <span class="muted">Nadie mide lo que haces en la app.</span></li>
+        <li>
+          <strong>Fuera de la copia automática.</strong>
+          <span class="muted">Tus datos no se suben con la copia de seguridad de Android.</span>
+        </li>
+      </ul>
+      <p><a href="/privacidad">Lee la política de privacidad completa</a></p>
+    </div>
+  </section>
 
-  <h2>Cómo instalarla</h2>
-  <ol>
-    <li>Descarga el archivo desde tu teléfono.</li>
-    <li>Ábrelo y, si Android lo pide, permite instalar apps de esta fuente.</li>
-    <li>Las próximas versiones se instalan encima y conservan tus datos.</li>
-  </ol>
+  <section class="section install" aria-labelledby="instalar">
+    <h2 id="instalar">Cómo instalarla</h2>
+    <ol class="steps">
+      <li>
+        <h3>Descarga el archivo</h3>
+        <p class="muted">Abre esta página en tu teléfono Android y toca «Descargar para Android».</p>
+      </li>
+      <li>
+        <h3>Ábrelo</h3>
+        <p class="muted">Si Android lo pide, permite instalar apps de esta fuente.</p>
+      </li>
+      <li>
+        <h3>Marca tu última menstruación</h3>
+        <p class="muted">Con eso Lottie ya estima la próxima. Las nuevas versiones se instalan encima y conservan tus datos.</p>
+      </li>
+    </ol>
+    <a class="button" href={apkUrl}>Descargar Lottie {site.appVersion}</a>
+  </section>
 
-  <p>
-    Lee cómo cuidamos tus datos en la <a href="/privacidad">política de privacidad</a>.
-  </p>
+  <section class="section faq" aria-labelledby="preguntas">
+    <h2 id="preguntas">Preguntas frecuentes</h2>
+    <div class="group faq-list">
+      {
+        faq.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p class="muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
 </Base>
+
+<style>
+  /* Hero: the text beside the Home screen, which sits inside the phase ring. */
+  .hero {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 2rem 1.25rem 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero-text {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .hero-actions {
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+  }
+
+  .hero-actions p {
+    font-size: 0.9375rem;
+    max-width: 26rem;
+  }
+
+  .hero-actions p a {
+    white-space: nowrap;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    max-width: 34rem;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .arc {
+    fill: none;
+    stroke-width: 22;
+    stroke-linecap: round;
+    animation: draw 900ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 160ms + 150ms);
+  }
+
+  .arc-menstrual { stroke: var(--ring-menstrual); }
+  .arc-follicular { stroke: var(--ring-follicular); }
+  .arc-fertile { stroke: var(--ring-fertile); }
+  .arc-luteal { stroke: var(--ring-luteal); }
+
+  @keyframes draw {
+    from {
+      stroke-dasharray: 0 2000;
+    }
+  }
+
+  .screen {
+    position: relative;
+    width: 42%;
+    border-radius: 1.75rem;
+    border: 6px solid var(--surface);
+    box-shadow: 0 2rem 4rem -2rem rgba(110, 31, 62, 0.35);
+  }
+
+  /* Sections */
+  .section-intro {
+    display: grid;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .features .section-intro {
+    position: sticky;
+    top: 2rem;
+  }
+
+  .feature-list li {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .feature-list h3 {
+    font-family: var(--text);
+    font-weight: 750;
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    margin-top: 0.4rem;
+    flex: none;
+  }
+
+  .dot-menstrual { background: var(--rose); }
+  .dot-follicular { background: var(--dusty); }
+  .dot-fertile { background: var(--sage); }
+  .dot-luteal { background: var(--plum); }
+
+  /* The 28-day strip, like a row of the app's calendar. */
+  .strip {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: var(--radius-group);
+    display: grid;
+    grid-template-columns: repeat(28, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .day {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: clamp(0.625rem, 0.4rem + 0.45vw, 0.875rem);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .day-menstrual { background: var(--ring-menstrual); color: var(--on-rose-pastel); }
+  .day-follicular { background: var(--ring-follicular); }
+  .day-fertile { background: var(--ring-fertile); }
+  .day-luteal { background: var(--ring-luteal); }
+
+  .phases {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .phase {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+
+  .phase dt {
+    display: flex;
+    gap: 0.5rem;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 560;
+  }
+
+  .phase dt .dot {
+    margin-top: 0.45rem;
+  }
+
+  .phase dd {
+    margin: 0;
+  }
+
+  .phase-days {
+    font-weight: 750;
+  }
+
+  /* Privacy: the one statement in large type. */
+  .privacy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .privacy h2 {
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  }
+
+  .privacy-body {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .privacy-body .group li {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .privacy-body a {
+    font-weight: 700;
+  }
+
+  /* Install: a real sequence, so the steps are numbered. */
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 2rem 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--rose-pastel);
+    color: var(--on-rose-pastel);
+    margin-bottom: 0.5rem;
+  }
+
+  .faq h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .faq-list {
+    max-width: 48rem;
+  }
+
+  .faq-list details + details {
+    border-top: 1px solid var(--container);
+  }
+
+  .faq-list summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.1rem 3rem 1.1rem 1.25rem;
+    font-weight: 750;
+    position: relative;
+  }
+
+  .faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-list summary::after {
+    content: '';
+    position: absolute;
+    right: 1.4rem;
+    top: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 200ms ease;
+  }
+
+  .faq-list details[open] summary::after {
+    transform: translateY(-30%) rotate(225deg);
+  }
+
+  .faq-list details p {
+    padding: 0 1.25rem 1.2rem;
+    max-width: var(--measure);
+  }
+
+  @media (max-width: 52rem) {
+    .hero,
+    .features,
+    .privacy {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      padding-top: 1rem;
+    }
+
+    .hero-visual {
+      max-width: 26rem;
+    }
+
+    .features .section-intro {
+      position: static;
+    }
+
+    .strip {
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+    }
+
+    .day {
+      font-size: 0.75rem;
+    }
+
+    .phases,
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .phases,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    .strip {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arc {
+      animation: none;
+    }
+
+    .faq-list summary::after {
+      transition: none;
+    }
+  }
+</style>
