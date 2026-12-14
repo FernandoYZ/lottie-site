@@ -318,3 +318,22 @@ p {
   margin-top: 1.5rem;
   font-size: 1.125rem;
 }
+
+/*
+ * Navigation between pages: the browser's own cross-document view transitions, no JavaScript.
+ * The header keeps its place while the page content cross-fades. Browsers without support
+ * (Firefox for now) simply load the page as before.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
