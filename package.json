@@ -3,6 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "packageManager": "pnpm@12.15.0",
   "description": "Website for the Lottie menstrual cycle app: landing, privacy policy and support.",
   "scripts": {

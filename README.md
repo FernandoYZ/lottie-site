@@ -62,3 +62,14 @@ Custom domain `lottie.fernandoyovera.com` (see `public/CNAME`), served by GitHub
 
 - The privacy policy must match what the app does; the app's **Acerca de** screen shows the same summary.
 - `contactEmail` in `src/site.ts` is still empty: set it before publishing a support mailbox.
+
+## License
+
+Copyright (C) 2026 Fernando Yovera
+
+The site's code is free software under the [GNU GPL, version 3](LICENSE) (`GPL-3.0-only`), the same license as the app, with no warranty.
+
+These resources keep their own license:
+
+- Fonts Fraunces (The Fraunces Project Authors) and Nunito (The Nunito Project Authors): [SIL Open Font License 1.1](https://openfontlicense.org).
+- The app screenshots show Solar icons, by 480 Design: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
