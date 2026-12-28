@@ -28,7 +28,7 @@ const arcs = phases.map((p, index) => {
 });
 
 const features = [
-  { title: 'Calendario', text: 'Marca tus menstruaciones tocando los días y ve las próximas fechas estimadas.' },
+  { title: 'Calendario menstrual', text: 'Marca tus menstruaciones tocando los días y ve las próximas fechas estimadas.' },
   { title: 'Registro del día', text: 'Flujo, ánimo, energía, síntomas, peso, temperatura, agua y notas.' },
   { title: 'Tu fase de hoy', text: 'Un anillo con la fase del ciclo, los días que faltan para la ovulación y la probabilidad de embarazo.' },
   { title: 'Historial', text: 'La duración media de tu ciclo y de tu menstruación, cuánto varían y tus últimos 12 ciclos en un gráfico.' },
@@ -38,11 +38,15 @@ const features = [
 ];
 
 const faq = [
+  {
+    q: '¿Qué es Lottie?',
+    a: 'Lottie es una app de ciclo menstrual para Android. Funciona como un calendario menstrual: registras tus menstruaciones y síntomas, y estima tu próxima menstruación, tu ovulación y tus días fértiles.',
+  },
   { q: '¿Lottie es gratis?', a: 'Sí. Es gratis, sin anuncios ni compras dentro de la app.' },
   { q: '¿Necesito crear una cuenta?', a: 'No. Abres la app, marcas tu última menstruación y listo.' },
   {
     q: '¿Lottie usa internet?',
-    a: 'No. La app no tiene permiso de internet, así que Android no le deja enviar nada fuera de tu teléfono.',
+    a: 'Solo para una cosa: una vez al mes busca en GitHub si hay una versión nueva, sin enviar tus datos. Puedes desactivarlo en Ajustes, en «Avisar de versiones nuevas». Todo lo demás funciona sin conexión.',
   },
   {
     q: '¿Sirve como método anticonceptivo?',
@@ -62,6 +66,14 @@ const faq = [
 const jsonLd = [
   {
     '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    alternateName: ['Lottie ciclo menstrual', 'Lottie calendario menstrual'],
+    url: Astro.site?.href,
+    inLanguage: 'es',
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'MobileApplication',
     name: site.name,
     description: site.description,
@@ -75,7 +87,8 @@ const jsonLd = [
     url: Astro.site?.href,
     image: new URL('/icon-512.png', Astro.site).href,
     screenshot: new URL('/inicio.webp', Astro.site).href,
-    author: { '@type': 'Person', name: site.author },
+    author: { '@type': 'Person', name: site.author, url: 'https://fernandoyovera.com/' },
+    sameAs: site.repo,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
   {
@@ -90,13 +103,13 @@ const jsonLd = [
 ];
 ---
 
-<Base title="Lottie: registro del ciclo menstrual privado para Android" description={site.description} jsonLd={jsonLd}>
+<Base title="Lottie: app de ciclo menstrual y calendario para Android" description={site.description} jsonLd={jsonLd}>
   <section class="hero">
     <div class="hero-text">
-      <h1>Tu ciclo menstrual, guardado solo en tu teléfono.</h1>
+      <h1>La app de ciclo menstrual que guarda todo en tu teléfono.</h1>
       <p class="lead">
-        Lottie marca tus menstruaciones, estima la próxima y te dice en qué fase estás. Sin cuentas,
-        sin anuncios y sin internet.
+        Lottie es un calendario menstrual que estima tu próxima menstruación, tu ovulación y tus días
+        fértiles, y te dice en qué fase estás. Sin cuentas y sin anuncios.
       </p>
       <div class="hero-actions">
         <a class="button" href={apkUrl}>Descargar para Android</a>
@@ -181,11 +194,11 @@ const jsonLd = [
   </section>
 
   <section class="section privacy" aria-labelledby="privacidad">
-    <h2 id="privacidad">Lottie no tiene permiso para usar internet.</h2>
+    <h2 id="privacidad">Tus datos no salen de tu teléfono.</h2>
     <div class="privacy-body">
       <p class="lead">
-        No es una promesa: es cómo está hecha la app. Android no le deja enviar nada fuera de tu
-        teléfono, así que tus datos de salud no viajan a ningún servidor.
+        Lottie no tiene un servidor donde guardarlos. Solo se conecta a internet una vez al mes para
+        buscar versiones nuevas en GitHub, sin enviar tus datos, y puedes desactivarlo en Ajustes.
       </p>
       <ul class="group">
         <li><strong>Sin cuenta.</strong> <span class="muted">Ni correo, ni contraseña, ni registro.</span></li>
@@ -195,7 +208,7 @@ const jsonLd = [
           <span class="muted">Tus datos no se suben con la copia de seguridad de Android.</span>
         </li>
       </ul>
-      <p><a href="/privacidad">Lee la política de privacidad completa</a></p>
+      <p><a href="/privacidad/">Lee la política de privacidad completa</a></p>
     </div>
   </section>
 

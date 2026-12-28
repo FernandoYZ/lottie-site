@@ -5,7 +5,7 @@ import { site } from '../site';
 
 <Base
   title="Política de privacidad"
-  description="Política de privacidad de Lottie: tus datos del ciclo menstrual se guardan solo en tu teléfono, sin cuentas, anuncios ni conexión a internet."
+  description="Política de privacidad de Lottie: tus datos del ciclo menstrual se guardan solo en tu teléfono, sin cuentas, anuncios ni analíticas."
 >
   <article class="prose">
   <h1>Política de privacidad</h1>
@@ -13,8 +13,8 @@ import { site } from '../site';
 
   <p class="summary">
     <strong>En resumen:</strong> todo lo que registras en Lottie se guarda solo en tu teléfono.
-    Lottie no tiene cuentas, anuncios ni analíticas, no tiene permiso para usar internet y no envía
-    tus datos a ningún servidor.
+    Lottie no tiene cuentas, anuncios ni analíticas, y no envía tus datos a ningún servidor. Solo se
+    conecta a internet para buscar versiones nuevas, y puedes desactivarlo.
   </p>
 
   <h2>Qué datos guarda Lottie</h2>
@@ -33,9 +33,21 @@ import { site } from '../site';
     teléfono.
   </p>
 
+  <h2>Conexión a internet</h2>
+  <p>
+    Desde la versión 0.4.0, Lottie consulta una vez al mes la lista pública de versiones en GitHub para
+    avisarte si hay una nueva. No envía nada de lo que registras ni datos de tu teléfono. Como en
+    cualquier conexión, GitHub recibe la dirección IP desde la que te conectas y la trata según su
+    propia política de privacidad.
+  </p>
+  <p>
+    Para que Lottie no se conecte, desactiva <em>Avisar de versiones nuevas</em> en <em>Ajustes</em>.
+    Las versiones anteriores a la 0.4.0 no se conectan a internet.
+  </p>
+
   <h2>Con quién se comparten</h2>
   <p>
-    Con nadie. Lottie no usa servicios de terceros para analíticas, publicidad ni registro de errores.
+    Lo que registras no se comparte con nadie. Lottie no usa servicios de terceros para analíticas, publicidad ni registro de errores.
   </p>
 
   <h2>Copia de seguridad</h2>
@@ -47,7 +59,8 @@ import { site } from '../site';
 
   <h2>Permisos</h2>
   <ul>
-    <li><strong>Notificaciones:</strong> para mostrar tus recordatorios.</li>
+    <li><strong>Notificaciones:</strong> para mostrar tus recordatorios y avisarte de versiones nuevas.</li>
+    <li><strong>Internet:</strong> solo para buscar versiones nuevas.</li>
     <li><strong>Alarmas exactas:</strong> para que los recordatorios lleguen a su hora.</li>
     <li><strong>Inicio del teléfono:</strong> para reprogramar los recordatorios tras reiniciar.</li>
     <li><strong>Huella o bloqueo del teléfono:</strong> solo si activas <em>Bloquear Lottie</em>; la huella la comprueba Android y Lottie nunca la ve.</li>
@@ -62,7 +75,7 @@ import { site } from '../site';
 
   <h2>Menores de edad</h2>
   <p>
-    Lottie no recopila datos de nadie, tampoco de menores, porque nada sale del teléfono.
+    Lottie no recopila los registros de nadie, tampoco de menores: se quedan en el teléfono.
   </p>
 
   <h2>Estimaciones de salud</h2>
@@ -75,7 +88,7 @@ import { site } from '../site';
   <h2>Cambios en esta política</h2>
   <p>
     Si esta política cambia, se actualizará esta página y la fecha de arriba. Si algún día Lottie
-    necesitara enviar datos fuera de tu teléfono, lo pediría antes de hacerlo.
+    necesitara enviar tus registros fuera de tu teléfono, lo pediría antes de hacerlo.
   </p>
 
   <h2>Contacto</h2>

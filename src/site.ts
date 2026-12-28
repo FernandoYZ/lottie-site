@@ -3,12 +3,12 @@ export const site = {
   name: 'Lottie',
   tagline: 'Registro del ciclo menstrual privado: todo se queda en tu teléfono.',
   description:
-    'App gratuita para Android que registra tu ciclo menstrual y estima tu próxima menstruación y tu ventana fértil. Todo se queda en tu teléfono: sin cuentas ni internet.',
+    'App gratis de ciclo menstrual para Android: calendario menstrual, próxima menstruación, ovulación y días fértiles. Tus datos se quedan en tu teléfono, sin cuentas.',
   // TODO(owner): the support mailbox to publish.
   contactEmail: '',
-  policyUpdated: '1 de diciembre de 2026',
-  appVersion: '0.3.0',
-  releaseDate: '2026-12-13',
+  policyUpdated: '28 de diciembre de 2026',
+  appVersion: '0.4.0',
+  releaseDate: '2026-12-28',
   minAndroid: '8.0',
   author: 'Fernando Yovera',
   repo: 'https://github.com/FernandoYZ/lottie-app',

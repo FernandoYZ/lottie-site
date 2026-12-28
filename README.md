@@ -51,7 +51,7 @@ Bump `appVersion` and `releaseDate` in [`src/site.ts`](src/site.ts). The downloa
 ## SEO
 
 - Each page sets its title and description through `Base.astro`, which adds the canonical URL plus Open Graph and Twitter tags.
-- The home page adds `MobileApplication` and `FAQPage` JSON-LD.
+- The home page adds `WebSite`, `MobileApplication` and `FAQPage` JSON-LD.
 - URLs end with a slash (`trailingSlash: 'always'`): GitHub Pages redirects `/x` to `/x/`, so canonical URLs and the sitemap must match.
 
 ## Hosting
